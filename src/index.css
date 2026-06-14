@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-cairo: 'Cairo', sans-serif;
+
+    --background: 210 15% 96%;
+    --foreground: 210 25% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 25% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 25% 12%;
+
+    --primary: 160 30% 22%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 160 10% 92%;
+    --secondary-foreground: 160 20% 18%;
+
+    --muted: 160 8% 93%;
+    --muted-foreground: 160 8% 45%;
+
+    --accent: 160 35% 32%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 210 12% 87%;
+    --input: 210 12% 87%;
+    --ring: 160 30% 22%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 160 28% 14%;
+    --sidebar-foreground: 160 8% 90%;
+    --sidebar-primary: 160 35% 36%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 160 25% 22%;
+    --sidebar-accent-foreground: 160 8% 90%;
+    --sidebar-border: 160 25% 22%;
+    --sidebar-ring: 160 35% 36%;
+
+    /* Custom tokens */
+    --hero-gradient: linear-gradient(135deg, hsl(160 28% 12%) 0%, hsl(160 25% 20%) 50%, hsl(160 30% 26%) 100%);
+    --stat-gradient: linear-gradient(135deg, hsl(160 35% 32%) 0%, hsl(160 30% 40%) 100%);
+    --nav-height: 4rem;
+  }
+
+  .dark {
+    --background: 220 14% 11%;
+    --foreground: 210 15% 88%;
+    --card: 220 13% 15%;
+    --card-foreground: 210 12% 90%;
+    --popover: 220 13% 15%;
+    --popover-foreground: 210 12% 90%;
+    --primary: 158 30% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 10% 18%;
+    --secondary-foreground: 210 10% 80%;
+    --muted: 220 10% 18%;
+    --muted-foreground: 215 8% 58%;
+    --accent: 158 25% 34%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 10% 22%;
+    --input: 220 10% 22%;
+    --ring: 158 25% 45%;
+
+    --sidebar-background: 220 14% 9%;
+    --sidebar-foreground: 210 10% 82%;
+    --sidebar-primary: 158 28% 38%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 10% 16%;
+    --sidebar-accent-foreground: 210 10% 82%;
+    --sidebar-border: 220 10% 19%;
+    --sidebar-ring: 158 28% 38%;
+
+    --hero-gradient: linear-gradient(135deg, hsl(220 14% 9%) 0%, hsl(218 12% 13%) 50%, hsl(215 10% 16%) 100%);
+    --stat-gradient: linear-gradient(135deg, hsl(158 28% 28%) 0%, hsl(158 24% 34%) 100%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: var(--font-cairo);
+  }
+
+  html[dir='rtl'] {
+    direction: rtl;
+  }
+
+  html[dir='ltr'] {
+    direction: ltr;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-cairo);
+  }
+}
+
+@layer components {
+  .hero-gradient {
+    background: var(--hero-gradient);
+  }
+
+  .stat-card {
+    @apply rounded-lg border border-border bg-card p-6 shadow-sm transition-all duration-300;
+  }
+
+  .stat-card:hover {
+    @apply shadow-md -translate-y-1;
+  }
+
+  .section-title {
+    @apply text-2xl font-bold text-foreground mb-6 relative inline-block;
+  }
+
+  .section-title::after {
+    content: '';
+    @apply absolute bottom-0 right-0 h-1 rounded-full;
+    width: 50%;
+    background: hsl(var(--accent));
+  }
+
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-md border border-border/50 rounded-xl shadow-lg;
+  }
+
+  .login-bg {
+    background: linear-gradient(135deg, hsla(160, 28%, 12%, 0.85) 0%, hsla(160, 25%, 20%, 0.9) 100%);
+  }
+}
+
+/* Leaflet RTL fixes */
+.leaflet-container {
+  direction: ltr;
+  font-family: var(--font-cairo) !important;
+}
